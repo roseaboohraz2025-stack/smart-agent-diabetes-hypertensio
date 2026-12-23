@@ -1,0 +1,197 @@
+{
+  "name": "Manage employee onboarding and attendance using Telegram and OpenAI",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "864686af-9f74-4679-86e2-bfbf0953dfb3",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "7c113705-a207-43f4-9033-8429197fafb4",
+      "credentials": {
+        "telegramApi": {
+          "id": "vpIFhdvJk625OvAh",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {}
+      },
+      "id": "2ccc3c7b-be28-4299-997b-6a125376af1d",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "ae4727de-e25b-4db3-b1cd-3d6488000592",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        112
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "7784045039",
+        "text": "=hlooe\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "4dbcd7dd-f468-43e0-b7e1-9fdac05f71ba",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        -16
+      ],
+      "webhookId": "8cc594bb-5c10-43d2-9eea-33cc2d1bd8f2",
+      "credentials": {
+        "telegramApi": {
+          "id": "vpIFhdvJk625OvAh",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "01f4df7d-aee0-45f6-b878-dc954b85c3e0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.facebookTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        144
+      ],
+      "id": "786984b5-c845-4eac-885a-4c71f5f52408",
+      "name": "Facebook Trigger",
+      "webhookId": "dba5e0fb-c125-44dd-9145-33d2ef8696b4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        160
+      ],
+      "id": "da33dc26-da54-43f3-b6c9-c78c0f692efd",
+      "name": "Facebook Graph API"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Facebook Graph API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bf65da23-d364-4777-826b-fde78e778959",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0c951e2ad763ff58117a2770a1a584a9f7971094b8629682d8e8cae5f3cdc58e"
+  },
+  "nodeGroups": [],
+  "id": "tEypqbXt3gIQEE81",
+  "tags": []
+}
